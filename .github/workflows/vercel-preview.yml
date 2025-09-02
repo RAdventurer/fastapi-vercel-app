@@ -1,0 +1,15 @@
+name: Vercel Preview Deployment
+
+on:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches-ignore: [ main ]
+
+jobs:
+  deploy-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trigger Vercel Preview Deploy
+        run: curl -s -X POST "${{ secrets.VERCEL_PREVIEW_DEPLOY_HOOK_URL }}"
